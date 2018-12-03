@@ -64,7 +64,12 @@ and drop the following file in this **contrib** folder:
 
 Now you’re ready to use bake.
 
-<note>For now, the SNS3 module still depend on the **sns3-traffic** and **sns3-stats** modules. These two modules are in the process of being integrated into the core of NS3 and their dependency will be dropped from this file once done.</note>
+---
+**NOTE**
+
+For now, the SNS3 module still depend on the **sns3-traffic** and **sns3-stats** modules. These two modules are in the process of being integrated into the core of NS3 and their dependency will be dropped from this file once done.
+
+---
 
 ###  Installation 
 
@@ -87,7 +92,7 @@ Behind the scene, bake delegates to [waf](https://waf.io/apidocs/index.html) the
 You will need to:
 
   * get NS3 (either by [downloading](https://www.nsnam.org/release/) it, [cloning it using mercurial](http://code.nsnam.org/)  or [cloning it using git](https://github.com/nsnam/ns-3-dev-git));
-  * get the **satellite** module (either by [downloading it](https://github.com/sns3/sns-3-satellite) or [cloning it using git](https://github.com/sns3/sns-3-satellite));
+  * get the **satellite** module (either by [downloading it](https://github.com/sns3/sns3-satellite/archive/master.zip) or [cloning it using git](https://github.com/sns3/sns-3-satellite));
   * get the **traffic** and **stats** modules (needed until they are integrated into NS3) as dependencies of the **satellite** module by cloning them using git:
 
 ```shell
@@ -95,7 +100,12 @@ $ git clone
 $ git clone 
 ```
 
-<note>When retrieving the **satellite**, **traffic** and **stats** modules, you should put them under the **ns-3.29/contrib/** folder. You can do so by cloning them directly in this folder, extracting them here, copying the files afterwards or using symbolic links.</note>
+---
+**NOTE**
+
+When retrieving the **satellite**, **traffic** and **stats** modules, you should put them under the **ns-3.29/contrib/** folder. You can do so by cloning them directly in this folder, extracting them here, copying the files afterwards or using symbolic links.
+
+---
 
 Then you need to configure waf and ask it to build NS3. It will automatically build all modules found in contrib:
 
@@ -107,16 +117,13 @@ $ ./waf build -j 6
 
 You can also check waf options to customize it at will:
 
-`shell $ ./waf --help`
+`$ ./waf --help`
 
 ##  Post-Compilation 
 Once you compiled SNS-3 successfully, you will need an extra step before being able to run any simulation: download the data defining the reference scenario of the simulation.
 
-These data are available as a [separate repository](https://forge.net4sat.org/sns3/sns-3-scenarios) and bundled as a submodule in SNS-3. You can download them afterwards in the SNS-3 repository using:
+These data are available as a separate repository and bundled as a submodule in SNS-3. You can download them afterwards in the **satellite** repository using:
 
 ```shell
-$ git submodule init
-$ git submodule update
+$ git submodule update --init --recursive
 ```
-
-Or clone the SNS-3 repository using the ''--recurse-submodules'' option.
