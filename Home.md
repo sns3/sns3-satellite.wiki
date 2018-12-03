@@ -31,19 +31,47 @@ bake  bakeconf.xml  bake.py  build  contrib  doc  examples  generate-binary.py  
 
 and drop the following file in this **contrib** folder:
 
-```xml sns3.xml>
+```xml sns3.xml
+<configuration>
+  <modules>
+    <module name="sns3-satellite" type="ns-contrib" min_version="ns-3.29">
+      <source type="git">
+        <attribute name="url" value="https://github.com/sns3/sns3-satellite.git" />
+        <attribute name="module_directory" value="satellite" />
+      </source>
+      <build type="none">
+      </build>
+    </module>
+    <module name="sns3-stats" type="ns-contrib" min_version="ns-3.29">
+      <source type="git">
+        <attribute name="url" value="https://github.com/sns3/stats.git" />
+        <attribute name="module_directory" value="magister-stats" />
+      </source>
+      <build type="none">
+      </build>
+    </module>
+    <module name="sns3-traffic" type="ns-contrib" min_version="ns-3.29">
+      <source type="git">
+        <attribute name="url" value="https://github.com/sns3/traffic.git" />
+        <attribute name="module_directory" value="traffic" />
+      </source>
+      <build type="none">
+      </build>
+    </module>
+  </modules>
+</configuration>
 ```
 
 Now you’re ready to use bake.
 
-<note>For now, the SNS3 module still depend on the **traffic** and **stats** modules. These two modules are in the process of being integrated into the core of NS3 and their dependency will be dropped from this file once done.</note>
+<note>For now, the SNS3 module still depend on the **sns3-traffic** and **sns3-stats** modules. These two modules are in the process of being integrated into the core of NS3 and their dependency will be dropped from this file once done.</note>
 
 ###  Installation 
 
 Now that everything is in place, you can tell bake that you want to install SNS3 (*i.e.*: **ns-3** plus the **sns3-satellite** module):
 
 ```shell
-$ ./bake.py configure -e ns-3.27 -e sns3-satellite
+$ ./bake.py configure -e ns-3.29 -e sns3-satellite
 $ ./bake.py deploy
 ```
 
@@ -72,7 +100,7 @@ $ git clone
 Then you need to configure waf and ask it to build NS3. It will automatically build all modules found in contrib:
 
 ```shell
-$ cd ns-3.27
+$ cd ns-3.29
 $ ./waf configure -d optimized --enable-examples --enable-tests
 $ ./waf build -j 6
 ```
