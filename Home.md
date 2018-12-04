@@ -76,7 +76,7 @@ For now, the SNS3 module still depend on the **sns3-traffic** and **sns3-stats**
 Now that everything is in place, you can tell bake that you want to install SNS3 (*i.e.*: **ns-3** plus the **sns3-satellite** module):
 
 ```shell
-$ ./bake.py configure -e ns-3.29 -e sns3-satellite
+$ ./bake.py configure -e ns-3.29 -e sns3-satellite -e sns3-stats -e sns3-traffic
 $ ./bake.py deploy
 ```
 
@@ -96,8 +96,8 @@ You will need to:
   * get the **traffic** and **stats** modules (needed until they are integrated into NS3) as dependencies of the **satellite** module by cloning them using git:
 
 ```shell
-$ git clone 
-$ git clone 
+$ git clone https://github.com/sns3/traffic.git 
+$ git clone https://github.com/sns3/stats.git
 ```
 
 ---
